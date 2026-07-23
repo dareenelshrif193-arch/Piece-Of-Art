@@ -47,6 +47,8 @@
             font-weight: 900;
             color: var(--dark-pink);
             letter-spacing: 1px;
+            cursor: pointer;
+            user-select: none;
         }
 
         .logo span {
@@ -96,7 +98,7 @@
 
         .admin-btn-header {
             background-color: #6a0dad;
-            display: none; /* مخفي افتراضياً ولا يظهر إلا لإيميلك المخصص */
+            display: none; /* مخفي تماماً ولا يظهر إلا بعد فتح اللوحة بالباسورد */
         }
 
         /* واجهة الترحيب */
@@ -128,7 +130,7 @@
             padding: 0 20px;
         }
 
-        /* لوحة التحكم الشاملة (للتعديل الكامل على كل حرف ورقم وصورة) */
+        /* لوحة التحكم الشاملة (للمالكة فقط) */
         .admin-panel {
             background: #fff;
             border: 3px solid #6a0dad;
@@ -194,7 +196,6 @@
             background-color: #55088c;
         }
 
-        /* إدارة الأقسام والمنتجات الموجودة للحذف أو التعديل */
         .manage-list-item {
             display: flex;
             justify-content: space-between;
@@ -207,7 +208,7 @@
             border: 1px solid #ddd;
         }
 
-        /* أقسام المنتجات */
+        /* صفحة ومتجر العملاء */
         .category-section {
             margin-bottom: 50px;
             background: var(--white);
@@ -295,7 +296,7 @@
             background-color: var(--accent-pink);
         }
 
-        /* النوافذ العائمة (Modals) */
+        /* النوافذ العائمة */
         .modal {
             position: fixed;
             top: 0;
@@ -390,7 +391,6 @@
             background-color: var(--dark-pink);
         }
 
-        /* قسم عن البراند وخدمة العملاء */
         .info-sections-wrapper {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
@@ -432,18 +432,20 @@
 
     <!-- الهيدر -->
     <header>
-        <div class="logo" id="headerLogoText">Piece of <span>Art</span></div>
+        <!-- (سري): انقري على الشعار 3 مرات متتالية لفتح لوحة التحكم الخاصة بكِ -->
+        <div class="logo" id="headerLogoText" onclick="handleSecretOwnerTrigger()" title="متجر Piece of Art">
+            Piece of <span>Art</span>
+        </div>
         <nav>
             <ul>
                 <li><a href="#hero">الرئيسية</a></li>
-                <li><a href="#store-container">المتجر</a></li>
-                <li><a href="#info-area">عن البراند والخدمة</a></li>
+                <li><a href="#store-container">صفحة العملاء والمنتجات</a></li>
+                <li><a href="#info-area">عن البراند</a></li>
             </ul>
         </nav>
         <div class="header-actions">
-            <!-- زر لوحة التحكم يظهر فقط لإيميلك -->
             <button class="btn-style admin-btn-header" id="adminHeaderBtn" onclick="toggleAdminPanel()">👑 لوحة التحكم الشاملة</button>
-            <button class="btn-style" onclick="toggleLoginModal()" id="loginNavBtn">👤 تسجيل الدخول</button>
+            <button class="btn-style" onclick="toggleCustomerAuthModal()">👤 دخول العملاء</button>
             <button class="btn-style" onclick="toggleCartModal()">🛒 السلة (<span id="cart-count">0</span>)</button>
         </div>
     </header>
@@ -456,15 +458,14 @@
 
     <div class="container">
 
-        <!-- 👑 لوحة التحكم الشاملة (تعديل كامل لكل حرف، قسم، منتج، ورقم التواصل - تظهر لكِ حصرياً) -->
+        <!-- 👑 لوحة التحكم الشاملة (لا تفتح إلا بالضغط 3 مرات على الشعار والباسورد) -->
         <div class="admin-panel" id="adminPanel">
-            <h2>🛠️ لوحة التحكم الخاصة بالمالكة (Dareen)</h2>
+            <h2>🛠️ لوحة التحكم الخاصة بالمالكة (دارين)</h2>
             
-            <!-- 1. تعديل محتويات الموقع والنصوص والأرقام -->
             <div class="admin-section-box">
                 <h3>✏️ أولاً: تعديل أي نص، حرف، أو رقم في الموقع بالكامل</h3>
                 <div class="admin-form-group">
-                    <input type="text" id="editBrandName" placeholder="اسم البراند الجديد (مثلاً: Piece of Art)">
+                    <input type="text" id="editBrandName" placeholder="اسم البراند الجديد">
                     <input type="text" id="editHeroTitle" placeholder="عنوان الترحيب الرئيسي">
                 </div>
                 <div class="admin-form-group">
@@ -472,17 +473,16 @@
                     <input type="text" id="editFooterText" placeholder="نص حقوق النشر في الفوتر">
                 </div>
                 <div class="admin-form-group">
-                    <textarea id="editAboutText" placeholder="تعديل نص نبذة عن البراند..." rows="2"></textarea>
-                    <textarea id="editServiceText" placeholder="تعديل نص خدمة العملاء..." rows="2"></textarea>
+                    <textarea id="editAboutText" placeholder="تعديل نبذة عن البراند..." rows="2"></textarea>
+                    <textarea id="editServiceText" placeholder="تعديل خدمة العملاء..." rows="2"></textarea>
                 </div>
-                <button class="admin-action-btn" onclick="saveAllSiteTextChanges()">💾 حفظ وتحديث كل نصوص وأرقام الموقع</button>
+                <button class="admin-action-btn" onclick="saveAllSiteTextChanges()">💾 حفظ وتحديث نصوص وأرقام الموقع فوراً</button>
             </div>
 
-            <!-- 2. إضافة الأقسام والمنتجات -->
             <div class="admin-section-box">
-                <h3>🛍️ ثانياً: إضافة قسم جديد أو منتج جديد</h3>
+                <h3>🛍️ ثانياً: إضافة قسم أو منتج جديد (يظهر للعملاء فوراً)</h3>
                 <div class="admin-form-group">
-                    <input type="text" id="newCategoryName" placeholder="اسم القسم الجديد (مثلاً: لوحات فنية)">
+                    <input type="text" id="newCategoryName" placeholder="اسم القسم (مثلاً: إكسسوارات)">
                     <input type="text" id="newProductName" placeholder="اسم المنتج">
                     <input type="number" id="newProductPrice" placeholder="السعر بالجنيه">
                 </div>
@@ -490,22 +490,21 @@
                     <input type="text" id="newProductDesc" placeholder="وصف المنتج">
                     <input type="text" id="newProductImg" placeholder="اسم أو وصف الصورة">
                 </div>
-                <button class="admin-action-btn" onclick="addNewProductToStore()">➕ إضافة القسم أو المنتج فوراً</button>
+                <button class="admin-action-btn" onclick="addNewProductToStore()">➕ إضافة القسم أو المنتج للمتجر</button>
             </div>
 
-            <!-- 3. حذف الأقسام أو المنتجات -->
             <div class="admin-section-box">
-                <h3>🗑️ ثالثاً: حذف قسم أو منتج موجود</h3>
+                <h3>🗑️ ثالثاً: إدارة وحذف الأقسام أو المنتجات</h3>
                 <div id="manageStoreContainer" style="max-height: 150px; overflow-y: auto;">
-                    <!-- يتم تعبئته تلقائياً -->
+                    <p style="font-size: 13px; color: #888;">لا توجد منتجات مضافة بعد.</p>
                 </div>
             </div>
         </div>
 
-        <!-- حاوية عرض الأقسام والمنتجات للعملاء -->
+        <!-- صفحة عرض الأقسام والمنتجات الخاصة بالعملاء -->
         <div id="store-container">
             <div style="text-align: center; padding: 50px; color: #888; background: white; border-radius: 20px;">
-                المتجر جاهز! سجلي الدخول بإيميلك <b>dareenelshrif193@gmail.com</b> من زر "تسجيل الدخول" بالأعلى لتظهر لكِ لوحة التحكم الكاملة. ✨
+                مرحباً بالعملاء الأعزاء! 🌸 المتجر في انتظار إضافة أقسام ومنتجات مميزة قريباً.
             </div>
         </div>
 
@@ -516,32 +515,45 @@
         <div class="info-sections-wrapper">
             <div class="info-card">
                 <h2 id="aboutTitle">عن براند Piece of Art 🌸</h2>
-                <p id="aboutTextContent">متجر متخصص في صناعة أرقى القطع الفنية اليدوية بلمسات بينكاتية ساحرة مصممة خصيصاً لتناسب ذوقك الرفيع.</p>
+                <p id="aboutTextContent">متجر متخصص في صناعة أرقى القطع الفنية اليدوية بلمسات ساحرة مصممة خصيصاً لتناسب ذوقك الرفيع.</p>
             </div>
             <div class="info-card">
                 <h2 id="serviceTitle">💬 خدمة العملاء والدعم</h2>
-                <p id="customerServiceTextContent">نحن هنا دائماً للإجابة على استفساراتكم ومساعدتكم في اختيار أجمل الهدايا والقطع الفنية. متواجدون لخدمتكم طوال أيام الأسبوع.</p>
+                <p id="customerServiceTextContent">نحن هنا دائماً للإجابة على استفساراتكم ومساعدتكم في اختيار أجمل الهدايا والقطع الفنية.</p>
             </div>
         </div>
     </div>
 
-    <!-- نافذة تسجيل الدخول (للتحقق من إيميلك) -->
-    <div class="modal" id="loginModal">
+    <!-- نافذة سرية لإدخال الباسورد (تفتح بالضغط 3 مرات على الشعار) -->
+    <div class="modal" id="ownerLoginModal">
         <div class="modal-header">
-            <h3>تسجيل الدخول 🔐</h3>
-            <button class="close-modal" onclick="toggleLoginModal()">✕</button>
+            <h3>تسجيل دخول المالكة 👑</h3>
+            <button class="close-modal" onclick="toggleOwnerLoginModal()">✕</button>
         </div>
         <div style="margin-top: 20px;">
-            <p style="font-size: 13px; color: #666; margin-bottom: 10px;">أدخلي إيميلك الخاص للتحقق وفتح لوحة التحكم:</p>
-            <input type="email" id="userEmailInput" placeholder="example@gmail.com">
-            <button class="action-submit-btn" onclick="verifyAdminEmail()">دخول وتحقق ✨</button>
+            <p style="font-size: 13px; color: #666; margin-bottom: 10px;">أدخلي كلمة المرور السرية الخاصة بكِ:</p>
+            <input type="password" id="ownerPasswordInput" placeholder="كلمة المرور (الافتراضية: 123)">
+            <button class="action-submit-btn" onclick="verifyOwnerPassword()">فتح لوحة التحكم الشاملة ✨</button>
+        </div>
+    </div>
+
+    <!-- نافذة دخول العملاء -->
+    <div class="modal" id="customerAuthModal">
+        <div class="modal-header">
+            <h3>تسجيل دخول العملاء 👤</h3>
+            <button class="close-modal" onclick="toggleCustomerAuthModal()">✕</button>
+        </div>
+        <div style="margin-top: 20px;">
+            <input type="text" id="customerNameInput" placeholder="اسمك الكريم">
+            <input type="text" id="customerPhoneInput" placeholder="رقم الهاتف">
+            <button class="action-submit-btn" onclick="loginCustomer()">دخول وبدء التسوق 🌸</button>
         </div>
     </div>
 
     <!-- نافذة سلة المشتريات وتأكيد الطلب -->
     <div class="modal" id="cartModal">
         <div class="modal-header">
-            <h3>سلة المشتريات</h3>
+            <h3>سلة المشتريات والطلبات</h3>
             <button class="close-modal" onclick="toggleCartModal()">✕</button>
         </div>
         <div class="cart-items" id="cartItemsContainer">
@@ -563,30 +575,36 @@
         <p id="footerTextContent">جميع الحقوق محفوظة &copy; Piece of Art 2026 🌸</p>
     </footer>
 
-    <!-- الأكواد البرمجية الشاملة -->
+    <!-- الأكواد البرمجية -->
     <script>
-        // المتغيرات الأساسية
-        let ownerEmail = "dareenelshrif193@gmail.com";
-        let storeWhatsAppNumber = "201000000000"; // رقم التواصل الافتراضي
+        let ownerSecretPassword = "123"; // كلمة المرور الخاصة بكِ (يمكنك تعديلها)
+        let storeWhatsAppNumber = "201000000000"; // رقم التواصل الافتراضي لاستقبال الطلبات
         let storeData = [];
         let cart = [];
-        let isAdminLoggedIn = false;
+        let currentCustomer = null;
+        let secretClickCount = 0;
 
-        // فتح وإغلاق نافذة تسجيل الدخول
-        function toggleLoginModal() {
-            document.getElementById('loginModal').classList.toggle('active');
+        // الضغط 3 مرات متتالية على الشعار لفتح نافذة الباسورد الخاصة بكِ
+        function handleSecretOwnerTrigger() {
+            secretClickCount++;
+            setTimeout(() => { secretClickCount = 0; }, 1000);
+
+            if (secretClickCount >= 3) {
+                secretClickCount = 0;
+                toggleOwnerLoginModal();
+            }
         }
 
-        // التحقق من الإيميل المدخل
-        function verifyAdminEmail() {
-            const emailInput = document.getElementById('userEmailInput').value.trim().toLowerCase();
-            
-            if (emailInput === ownerEmail.toLowerCase()) {
-                isAdminLoggedIn = true;
-                toggleLoginModal();
+        function toggleOwnerLoginModal() {
+            document.getElementById('ownerLoginModal').classList.toggle('active');
+        }
+
+        function verifyOwnerPassword() {
+            const pass = document.getElementById('ownerPasswordInput').value.trim();
+            if (pass === ownerSecretPassword) {
+                toggleOwnerLoginModal();
                 document.getElementById('adminHeaderBtn').style.display = 'inline-block';
                 document.getElementById('adminPanel').style.display = 'block';
-                document.getElementById('loginNavBtn').textContent = "👑 دارين (المالكة)";
                 
                 // ملء حقول التعديل بالقيم الحالية
                 document.getElementById('editWhatsApp').value = storeWhatsAppNumber;
@@ -594,9 +612,9 @@
                 document.getElementById('editAboutText').value = document.getElementById('aboutTextContent').textContent;
                 document.getElementById('editServiceText').value = document.getElementById('customerServiceTextContent').textContent;
 
-                alert('مرحباً بكِ يا دارين! تم التحقق بنجاح وفتح لوحة التحكم الشاملة لكِ 👑✨');
+                alert('مرحباً بكِ يا دارين! تم فتح لوحة التحكم الشاملة لكِ بنجاح 👑✨');
             } else {
-                alert('عذراً، هذا الإيميل غير مصرح له بفتح لوحة التحكم. لوحة التحكم مخصصة لمالكة المتجر فقط!');
+                alert('كلمة المرور غير صحيحة!');
             }
         }
 
@@ -605,10 +623,8 @@
             panel.style.display = panel.style.display === 'none' ? 'block' : 'none';
         }
 
-        // تعديل نصوص وأرقام الموقع بالكامل (من الحرف لرقم الواتساب)
+        // تعديل نصوص وأرقام الموقع بالكامل
         function saveAllSiteTextChanges() {
-            if (!isAdminLoggedIn) return;
-
             const brandName = document.getElementById('editBrandName').value.trim();
             const heroTitle = document.getElementById('editHeroTitle').value.trim();
             const whatsapp = document.getElementById('editWhatsApp').value.trim();
@@ -635,14 +651,35 @@
                 document.getElementById('customerServiceTextContent').textContent = serviceText;
             }
 
-            alert('تم تحديث وتعديل كل تفاصيل الموقع (النصوص والأرقام) بنجاح تام! ✨');
+            alert('تم تحديث وتعديل كل تفاصيل الموقع (النصوص، الأرقام، والبراند) بنجاح وتظهر للعملاء الآن! ✨');
+        }
+
+        function toggleCustomerAuthModal() {
+            document.getElementById('customerAuthModal').classList.toggle('active');
+        }
+
+        function loginCustomer() {
+            const name = document.getElementById('customerNameInput').value.trim();
+            const phone = document.getElementById('customerPhoneInput').value.trim();
+
+            if (!name || !phone) {
+                alert('من فضلك ادخلي الاسم ورقم الهاتف!');
+                return;
+            }
+
+            currentCustomer = { name, phone };
+            document.getElementById('checkoutName').value = name;
+            document.getElementById('checkoutPhone').value = phone;
+
+            toggleCustomerAuthModal();
+            alert(`أهلاً بكِ ${name} في متجر Piece of Art العريق! 💖`);
         }
 
         function toggleCartModal() {
             document.getElementById('cartModal').classList.toggle('active');
         }
 
-        // إضافة قسم أو منتج جديد للمتجر
+        // إضافة قسم أو منتج جديد (يظهر للعملاء في صفحة المتجر فوراً)
         function addNewProductToStore() {
             const categoryName = document.getElementById('newCategoryName').value.trim();
             const productName = document.getElementById('newProductName').value.trim();
@@ -676,17 +713,17 @@
 
             renderStore();
             updateManageList();
-            alert('تمت إضافة القسم أو المنتج بنجاح للمتجر! 🌸');
+            alert('تمت إضافة المنتج بنجاح وأصبح ظاهراً للعملاء في صفحة المتجر! 🌸');
         }
 
-        // عرض المنتجات والأقسام للعملاء
+        // عرض المنتجات للعملاء
         function renderStore() {
             const container = document.getElementById('store-container');
             
             if (storeData.length === 0) {
                 container.innerHTML = `
-                    <div style="text-align: center; padding: 40px; color: #888;">
-                        لم تقومي بإضافة أي أقسام أو منتجات بعد. افتحي لوحة التحكم وأضيفي ما ترغبين به! ✨
+                    <div style="text-align: center; padding: 40px; color: #888; background: white; border-radius: 20px;">
+                        لم يتم إضافة أي منتجات لعرضها حالياً.
                     </div>
                 `;
                 return;
@@ -719,11 +756,10 @@
             });
         }
 
-        // تحديث قائمة الإدارة للحذف السريع
         function updateManageList() {
             const container = document.getElementById('manageStoreContainer');
             if (storeData.length === 0) {
-                container.innerHTML = '<p style="font-size: 13px; color: #888;">لا توجد منتجات أو أقسام مضافة حالياً.</p>';
+                container.innerHTML = '<p style="font-size: 13px; color: #888;">لا توجد منتجات مضافة.</p>';
                 return;
             }
 
@@ -747,7 +783,7 @@
             }
             renderStore();
             updateManageList();
-            alert('تم حذف المنتج بنجاح.');
+            alert('تم حذف المنتج وتحديث صفحة العملاء بنجاح.');
         }
 
         function addToCart(name, price) {
@@ -793,7 +829,7 @@
             updateCartUI();
         }
 
-        // تأكيد الطلب وإرساله لرقم الواتساب الخاص بكِ
+        // إرسال الطلب لرقم الواتساب الخاص بكِ
         function checkoutWhatsApp() {
             if (cart.length === 0) {
                 alert('سلتك فارغة تماماً!');
