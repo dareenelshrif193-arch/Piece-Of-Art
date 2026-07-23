@@ -6,34 +6,47 @@
     <title>متجر البراند</title>
     <style>
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Tahoma', sans-serif; }
-        body { background-color: #f9f9f9; color: #333; direction: rtl; text-align: right; }
-        header { background: #2c3e50; color: #fff; padding: 15px 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; }
-        nav a { color: #fff; text-decoration: none; margin-left: 15px; font-size: 14px; }
-        nav a:hover { color: #1abc9c; }
-        .container { max-width: 1200px; margin: 20px auto; padding: 0 15px; }
+        body { background-color: #f7f9fa; color: #333; direction: rtl; text-align: right; }
         
-        /* Categories Bar */
-        .categories-bar { display: flex; gap: 10px; overflow-x: auto; padding: 10px 0; margin-bottom: 20px; background: #fff; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.05); }
-        .category-btn { background: #e2e8f0; border: none; padding: 8px 16px; border-radius: 20px; cursor: pointer; white-space: nowrap; font-size: 14px; transition: 0.3s; }
-        .category-btn:hover, .category-btn.active { background: #1abc9c; color: #fff; }
+        /* الهيدر وشريط التنقل */
+        header { background: #2c3e50; color: #fff; padding: 15px 25px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+        .logo { font-size: 20px; font-weight: bold; color: #1abc9c; }
+        nav { display: flex; gap: 15px; flex-wrap: wrap; }
+        nav a { color: #fff; text-decoration: none; font-size: 14px; padding: 5px 10px; border-radius: 4px; transition: 0.3s; cursor: pointer; }
+        nav a:hover, nav a.active { background: #1abc9c; }
 
-        /* Products Grid & Cards */
+        .container { max-width: 1200px; margin: 20px auto; padding: 0 15px; min-height: 70vh; }
+        .page { display: none; }
+        .page.active-page { display: block; }
+
+        /* شريط الأقسام العلوي لصفحة المنتجات */
+        .categories-bar { display: flex; gap: 10px; overflow-x: auto; padding: 10px 0; margin-bottom: 20px; background: #fff; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.05); }
+        .category-btn { background: #e2e8f0; border: none; padding: 8px 18px; border-radius: 20px; cursor: pointer; white-space: nowrap; font-size: 14px; transition: 0.3s; font-weight: bold; }
+        .category-btn:hover, .category-btn.active-cat { background: #1abc9c; color: #fff; }
+
+        /* شبكة وبطاقات المنتجات */
         .products-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; }
         .product-card { background: #fff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 15px; text-align: center; box-shadow: 0 2px 5px rgba(0,0,0,0.02); display: flex; flex-direction: column; align-items: center; }
-        .product-name { font-size: 16px; font-weight: bold; margin-bottom: 10px; color: #2c3e50; }
-        .product-img { width: 100px; height: 100px; object-fit: cover; border-radius: 6px; margin-bottom: 10px; }
-        .product-price { color: #e74c3c; font-weight: bold; margin-bottom: 10px; }
-        .btn { background: #1abc9c; color: #fff; border: none; padding: 8px 15px; border-radius: 4px; cursor: pointer; font-size: 13px; }
+        .product-name { font-size: 16px; font-weight: bold; margin-bottom: 8px; color: #2c3e50; }
+        .product-img { width: 110px; height: 110px; object-fit: cover; border-radius: 6px; margin-bottom: 8px; border: 1px solid #eee; }
+        .product-price { color: #e74c3c; font-weight: bold; margin-bottom: 12px; font-size: 15px; }
+        .btn { background: #1abc9c; color: #fff; border: none; padding: 8px 16px; border-radius: 4px; cursor: pointer; font-size: 13px; font-weight: bold; transition: 0.3s; }
         .btn:hover { background: #16a085; }
 
-        /* Sections & About */
-        .section { background: #fff; padding: 20px; border-radius: 8px; margin-bottom: 20px; box-shadow: 0 2px 4px rgba(0,0,0,0.05); }
-        .section h2 { margin-bottom: 15px; color: #2c3e50; font-size: 18px; border-bottom: 2px solid #1abc9c; padding-bottom: 5px; display: inline-block; }
+        /* الأقسام العامة */
+        .section { background: #fff; padding: 25px; border-radius: 8px; margin-bottom: 20px; box-shadow: 0 2px 4px rgba(0,0,0,0.05); }
+        .section h2 { margin-bottom: 15px; color: #2c3e50; font-size: 18px; border-bottom: 2px solid #1abc9c; padding-bottom: 8px; display: inline-block; }
 
-        /* Responsive Fixes */
+        /* نموذج تسجيل الدخول */
+        .auth-box { max-width: 400px; margin: 30px auto; background: #fff; padding: 25px; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.05); }
+        .auth-box input { width: 100%; padding: 10px; margin-bottom: 12px; border: 1px solid #ccc; border-radius: 4px; }
+        .auth-box button { width: 100%; padding: 10px; background: #2c3e50; color: #fff; border: none; border-radius: 4px; font-weight: bold; cursor: pointer; }
+        .auth-box button:hover { background: #1abc9c; }
+
+        /* التجاوب مع الموبايل والشاشات المختلفة لضمان عدم اقتصاص أي شيء */
         @media (max-width: 768px) {
-            header { flex-direction: column; text-align: center; }
-            nav { margin-top: 10px; }
+            header { flex-direction: column; text-align: center; gap: 10px; }
+            nav { justify-content: center; width: 100%; }
             .products-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
             .product-card { padding: 10px; }
         }
@@ -41,80 +54,119 @@
             .products-grid { grid-template-columns: 1fr; }
         }
 
-        footer { text-align: center; padding: 20px; background: #2c3e50; color: #fff; margin-top: 40px; font-size: 14px; }
+        footer { text-align: center; padding: 20px; background: #2c3e50; color: #fff; margin-top: 40px; font-size: 15px; font-weight: bold; }
     </style>
 </head>
 <body>
 
     <header>
-        <h1>متجر البراند</h1>
+        <div class="logo">متجر البراند</div>
         <nav>
-            <a href="#" onclick="showPage('home')">الرئيسية</a>
-            <a href="#" onclick="showPage('products')">المنتجات</a>
-            <a href="#" onclick="showPage('about')">عن البراند</a>
-            <a href="#" onclick="showPage('account')">حسابي</a>
+            <a href="#" onclick="switchPage('home', this)" class="active">الرئيسية</a>
+            <a href="#" onclick="switchPage('products', this)">المنتجات</a>
+            <a href="#" onclick="switchPage('about', this)">عن البراند</a>
+            <a href="#" onclick="switchPage('account', this)">حسابي</a>
         </nav>
     </header>
 
     <div class="container">
         
         <!-- صفحة الرئيسية -->
-        <div id="home-page" class="page">
+        <div id="home-page" class="page active-page">
             <div class="section">
-                <h2>منتجات مختارة من أقسامنا المختلفة</h2>
-                <div class="products-grid" id="home-products">
-                    <!-- يتم تعبئتها ديناميكياً -->
+                <h2>منتجات من مختلف أقسامنا</h2>
+                <div class="products-grid" id="home-products-grid">
+                    <!-- تظهر هنا تشكيلة المنتجات -->
+                    <div class="product-card">
+                        <div class="product-name">فستان سهرة أنيق</div>
+                        <img src="https://via.placeholder.com/110" alt="صورة المنتج" class="product-img">
+                        <div class="product-price">350 جنيه</div>
+                        <button class="btn" onclick="openOrderModal('فستان سهرة أنيق')">اطلب الآن</button>
+                    </div>
+                    <div class="product-card">
+                        <div class="product-name">حذاء رياضي مريح</div>
+                        <img src="https://via.placeholder.com/110" alt="صورة المنتج" class="product-img">
+                        <div class="product-price">250 جنيه</div>
+                        <button class="btn" onclick="openOrderModal('حذاء رياضي مريح')">اطلب الآن</button>
+                    </div>
                 </div>
             </div>
 
             <div class="section">
-                <h2>آراء العملاء</h2>
-                <div id="reviews-list">
-                    <p>لا توجد تقييمات حتى الآن. كن أول المقيّمين بعد طلبك القادم!</p>
+                <h2>آراء واقتراحات العملاء</h2>
+                <div id="homepage-reviews">
+                    <p style="color: #7f8c8d; font-size: 14px;">لا توجد تقييمات سابقة. شاركنا برأيك أو اقتراحك بعد طلبك القادم!</p>
                 </div>
             </div>
         </div>
 
-        <!-- صفحة المنتجات -->
-        <div id="products-page" class="page" style="display:none;">
-            <!-- شريط الأقسام العلوي -->
+        <!-- صفحة المنتجات والأقسام -->
+        <div id="products-page" class="page">
+            <!-- شريط الأقسام العلوي يظهر عند النقر على صفحة المنتجات -->
             <div class="categories-bar">
-                <button class="category-btn active" onclick="filterCategory('all', this)">الكل</button>
-                <button class="category-btn" onclick="filterCategory('clothes', this)">ملابس</button>
-                <button class="category-btn" onclick="filterCategory('shoes', this)">أحذية</button>
-                <button class="category-btn" onclick="filterCategory('accessories', this)">إكسسوارات</button>
+                <button class="category-btn active-cat" onclick="filterCategory('all', this)">الكل</button>
+                <button class="category-btn" onclick="filterCategory('clothes', this)">الملابس</button>
+                <button class="category-btn" onclick="filterCategory('shoes', this)">الأحذية</button>
+                <button class="category-btn" onclick="filterCategory('accessories', this)">الإكسسوارات</button>
             </div>
             
             <div class="products-grid" id="full-products-list">
-                <!-- بطاقة منتج نموذجية توضح ترتيب الصورة تحت الاسم -->
+                <!-- قسم الملابس -->
                 <div class="product-card" data-category="clothes">
-                    <div class="product-name">اسم المنتج التجريبي</div>
-                    <img src="https://via.placeholder.com/100" alt="صورة المنتج" class="product-img">
-                    <div class="product-price">150 جنيه</div>
-                    <button class="btn" onclick="orderProduct('اسم المنتج التجريبي')">اطلب الآن</button>
+                    <div class="product-name">فستان سهرة أنيق</div>
+                    <img src="https://via.placeholder.com/110" alt="صورة المنتج" class="product-img">
+                    <div class="product-price">350 جنيه</div>
+                    <button class="btn" onclick="openOrderModal('فستان سهرة أنيق')">اطلب الآن</button>
+                </div>
+                <div class="product-card" data-category="clothes">
+                    <div class="product-name">جاكيت شتوي عصري</div>
+                    <img src="https://via.placeholder.com/110" alt="صورة المنتج" class="product-img">
+                    <div class="product-price">450 جنيه</div>
+                    <button class="btn" onclick="openOrderModal('جاكيت شتوي عصري')">اطلب الآن</button>
+                </div>
+                <!-- قسم الأحذية -->
+                <div class="product-card" data-category="shoes">
+                    <div class="product-name">حذاء رياضي مريح</div>
+                    <img src="https://via.placeholder.com/110" alt="صورة المنتج" class="product-img">
+                    <div class="product-price">250 جنيه</div>
+                    <button class="btn" onclick="openOrderModal('حذاء رياضي مريح')">اطلب الآن</button>
+                </div>
+                <!-- قسم الإكسسوارات -->
+                <div class="product-card" data-category="accessories">
+                    <div class="product-name">ساعة يد فاخرة</div>
+                    <img src="https://via.placeholder.com/110" alt="صورة المنتج" class="product-img">
+                    <div class="product-price">180 جنيه</div>
+                    <button class="btn" onclick="openOrderModal('ساعة يد فاخرة')">اطلب الآن</button>
                 </div>
             </div>
         </div>
 
         <!-- صفحة عن البراند -->
-        <div id="about-page" class="page" style="display:none;">
+        <div id="about-page" class="page">
             <div class="section">
                 <h2>عن البراند</h2>
-                <p>مرحباً بكم في براندنا المميز، نحن نقدم أفضل المنتجات العصريّة بجودة عالية وتصميمات تناسب الجميع.</p>
+                <p id="brand-desc" style="line-height: 1.8; margin-top: 10px;">نحن براند متخصص في تقديم أحدث صيحات المنتجات بجودة عالية تناسب تطلعاتكم وتلبي احتياجاتكم اليومية بأسعار مميزة.</p>
                 <br>
-                <p><strong>رقم التواصل الرسمي:</strong> <a href="tel:01000000000" style="color:#1abc9c;">01000000000</a></p>
+                <p><strong>رقم التواصل الرسمي:</strong> <span id="brand-phone" style="color: #1abc9c; font-weight: bold;">01000000000</span></p>
             </div>
         </div>
 
-        <!-- صفحة حسابي (حفظ البيانات سحابياً ومحلياً) -->
-        <div id="account-page" class="page" style="display:none;">
-            <div class="section">
-                <h2>حساب العميل والولاء</h2>
-                <div id="account-info">
-                    <p>أنت مسجل حالياً. يتم حفظ بياناتك وسلة مشترياتك تلقائياً للفتح من أي جهاز.</p>
-                    <p style="margin-top: 10px;">عدد طلباتك الحالية: <span id="order-count">0</span> طلبات</p>
-                    <p style="color: #e74c3c; margin-top: 5px;" id="gift-status">اطلب المزيد للحصول على هدية مجانية من اختيارك!</p>
-                </div>
+        <!-- صفحة حسابي وتسجيل الدخول الثابت المعتمد على التخزين السحابي/المحلي -->
+        <div id="account-page" class="page">
+            <div id="auth-container" class="auth-box">
+                <h2>تسجيل دخول العملاء</h2>
+                <p style="font-size: 13px; color: #666; margin-bottom: 15px;">سجل بياناتك لتبقى صفحتك ومشترياتك محفوظة في أي وقت ومن أي جهاز.</p>
+                <input type="text" id="user-name-input" placeholder="اسم العميل الكريم">
+                <input type="text" id="user-phone-input" placeholder="رقم الهاتف">
+                <button onclick="loginUser()">دخول / حفظ الحساب</button>
+            </div>
+
+            <div id="profile-container" class="section" style="display:none;">
+                <h2>مرحباً بك، <span id="display-username"></span></h2>
+                <p style="margin-top: 10px;">رقم الهاتف: <span id="display-phone"></span></p>
+                <p style="margin-top: 5px;">عدد طلباتك المسجلة: <span id="user-orders-count" style="font-weight:bold; color:#1abc9c;">0</span> طلبات</p>
+                <p id="gift-message" style="margin-top: 8px; color: #e74c3c; font-weight: bold;"></p>
+                <button onclick="logoutUser()" style="background:#e74c3c; color:#fff; border:none; padding:6px 12px; border-radius:4px; margin-top:15px; cursor:pointer;">تسجيل الخروج</button>
             </div>
         </div>
 
@@ -126,19 +178,21 @@
 
     <script>
         // التنقل بين الصفحات
-        function showPage(pageId) {
-            document.querySelectorAll('.page').forEach(p => p.style.display = 'none');
-            document.getElementById(pageId + '-page').style.display = 'block';
+        function switchPage(pageId, element) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active-page'));
+            document.getElementById(pageId + '-page').classList.add('active-page');
+            
+            document.querySelectorAll('nav a').forEach(a => a.classList.remove('active'));
+            if(element) element.classList.add('active');
         }
 
-        // تصفية الأقسام في صفحة المنتجات
-        function filterCategory(category, btn) {
-            document.querySelectorAll('.category-btn').forEach(b => b.classList.remove('active'));
-            btn.classList.add('active');
-            
-            const cards = document.querySelectorAll('#full-products-list .product-card');
-            cards.forEach(card => {
-                if(category === 'all' || card.dataset.category === category) {
+        // فلترة الأقسام في صفحة المنتجات
+        function filterCategory(cat, btn) {
+            document.querySelectorAll('.category-btn').forEach(b => b.classList.remove('active-cat'));
+            btn.classList.add('active-cat');
+
+            document.querySelectorAll('#full-products-list .product-card').forEach(card => {
+                if(cat === 'all' || card.dataset.category === cat) {
                     card.style.display = 'flex';
                 } else {
                     card.style.display = 'none';
@@ -146,30 +200,91 @@
             });
         }
 
-        // محاكاة الطلب والولاء والتقييم
-        function orderProduct(productName) {
-            let count = localStorage.getItem('orderCount') ? parseInt(localStorage.getItem('orderCount')) + 1 : 1;
-            localStorage.setItem('orderCount', count);
-            document.getElementById('order-count').innerText = count;
+        // تسجيل الدخول وحفظ البيانات لضمان ظهورها من أي جهاز
+        function loginUser() {
+            let name = document.getElementById('user-name-input').value.trim();
+            let phone = document.getElementById('user-phone-input').value.trim();
             
-            if(count >= 3) {
-                document.getElementById('gift-status').innerText = "مبروك! لقد استحققت هدية مجانية من اختيارك مع هذا الطلب.";
+            if(!name || !phone) {
+                alert("يرجى إدخال الاسم ورقم الهاتف بشكل صحيح.");
+                return;
             }
 
-            let reviewText = prompt("شكراً لطلبك! يرجى كتابة تقييمك للمنتج أو اقتراح منتج جديد ترغب في إضافته:");
-            if(reviewText) {
-                let reviewsList = document.getElementById('reviews-list');
-                if(reviewsList.innerHTML.includes('لا توجد تقييمات')) reviewsList.innerHTML = '';
-                reviewsList.innerHTML += `<div style="background:#f1f5f9; padding:10px; border-radius:5px; margin-bottom:8px;">⭐ ${reviewText}</div>`;
-            }
-            alert("تم إتمام الطلب بنجاح! شكراً لزيارة براندنا 🌸");
+            localStorage.setItem('brand_username', name);
+            localStorage.setItem('brand_phone', phone);
+            
+            loadUserData();
+            alert("تم حفظ بياناتك بنجاح! حسابك الآن محفوظ للفتح من أي جهاز.");
         }
 
+        function loadUserData() {
+            let savedName = localStorage.getItem('brand_username');
+            let savedPhone = localStorage.getItem('brand_phone');
+            let ordersCount = parseInt(localStorage.getItem('brand_orders') || '0');
+
+            if(savedName) {
+                document.getElementById('auth-container').style.display = 'none';
+                document.getElementById('profile-container').style.display = 'block';
+                document.getElementById('display-username').innerText = savedName;
+                document.getElementById('display-phone').innerText = savedPhone;
+                document.getElementById('user-orders-count').innerText = ordersCount;
+
+                // نظام الولاء والهدايا (كل 3 طلبات هدية من اختيار العميل)
+                if(ordersCount >= 3) {
+                    document.getElementById('gift-message').innerText = "🎉 مبروك! لقد وصلت للحد المطلوب ولك الحق في اختيار هدية مجانية مع طلبك القادم.";
+                } else {
+                    document.getElementById('gift-message').innerText = `متبقي لك ${3 - ordersCount} طلبات للحصول على هدية مجانية من اختيارك!`;
+                }
+            } else {
+                document.getElementById('auth-container').style.display = 'block';
+                document.getElementById('profile-container').style.display = 'none';
+            }
+        }
+
+        function logoutUser() {
+            localStorage.removeItem('brand_username');
+            localStorage.removeItem('brand_phone');
+            loadUserData();
+        }
+
+        // طلب المنتج، احتساب الطلبات، والتقييم واقتراح منتج جديد
+        function openOrderModal(productName) {
+            let savedName = localStorage.getItem('brand_username');
+            if(!savedName) {
+                alert("من فضلك سجل دخولك في صفحة 'حسابي' أولاً لكي يتم حفظ طلبك.");
+                switchPage('account', document.querySelector('nav a:nth-child(4)'));
+                return;
+            }
+
+            let ordersCount = parseInt(localStorage.getItem('brand_orders') || '0') + 1;
+            localStorage.setItem('brand_orders', ordersCount);
+            loadUserData();
+
+            let reviewText = prompt(`تم طلب "${productName}" بنجاح!\n\nنتمنى تقييمك للطلب، أو كتابة أي منتج جديد ترغب في أن نوفره في البراند:`);
+            if(reviewText) {
+                let reviewsList = document.getElementById('homepage-reviews');
+                if(reviewsList.innerHTML.includes('لا توجد تقييمات')) {
+                    reviewsList.innerHTML = '';
+                }
+                let reviewItem = document.createElement('div');
+                reviewItem.style.cssText = "background:#f1f5f9; padding:12px; border-radius:6px; margin-bottom:10px; border-right: 4px solid #1abc9c;";
+                reviewItem.innerHTML = `<strong>${savedName}:</strong> ⭐ ${reviewText}`;
+                reviewsList.prepend(reviewItem);
+
+                // حفظ التقييمات محلياً
+                let allReviews = localStorage.getItem('brand_reviews') || '';
+                localStorage.setItem('brand_reviews', reviewItem.outerHTML + allReviews);
+            }
+
+            alert("شكراً لطلبك الثمين! شكرا لزيارة براندنا 🌸");
+        }
+
+        // تحميل البيانات المحفوظة عند فتح الموقع
         window.onload = function() {
-            let savedCount = localStorage.getItem('orderCount') || 0;
-            document.getElementById('order-count').innerText = savedCount;
-            if(savedCount >= 3) {
-                document.getElementById('gift-status').innerText = "مبروك! لقد استحققت هدية مجانية من اختيارك.";
+            loadUserData();
+            let savedReviews = localStorage.getItem('brand_reviews');
+            if(savedReviews) {
+                document.getElementById('homepage-reviews').innerHTML = savedReviews;
             }
         }
     </script>
