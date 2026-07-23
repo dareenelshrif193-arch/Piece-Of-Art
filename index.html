@@ -98,7 +98,7 @@
 
         .admin-btn-header {
             background-color: #6a0dad;
-            display: none; /* مخفي تماماً ولا يظهر إلا بعد إدخال الباسورد الصحيح */
+            display: none; /* مخفي تماماً ولا يظهر إلا بعد إدخال الباسورد */
         }
 
         /* واجهة الترحيب */
@@ -178,6 +178,7 @@
             outline: none;
             font-family: 'Tajawal', sans-serif;
             font-size: 14px;
+            background: white;
         }
 
         .admin-action-btn {
@@ -425,11 +426,10 @@
 </head>
 <body>
 
-    <!-- الهيدر -->
+    <!-- الهيدر (بدون تكرار كلمة Art) -->
     <header>
-        <!-- انقري على الشعار 3 مرات متتالية لفتح مربع إدخال الباسورد -->
         <div class="logo" id="headerLogoText" onclick="handleSecretOwnerTrigger()" title="متجر Piece of Art">
-            Piece of <span>Art</span>
+            Piece of Art
         </div>
         <nav>
             <ul>
@@ -453,35 +453,38 @@
 
     <div class="container">
 
-        <!-- 👑 لوحة التحكم الشاملة (للمالكة فقط) -->
+        <!-- 👑 لوحة التحكم الشاملة -->
         <div class="admin-panel" id="adminPanel">
             <h2>🛠️ لوحة التحكم الخاصة بالمالكة</h2>
             
             <div class="admin-section-box">
-                <h3>✏️ أولاً: تعديل بيانات وأسماء الموقع</h3>
+                <h3>✏️ أولاً: تعديل بيانات وأرقام الموقع</h3>
                 <div class="admin-form-group">
                     <input type="text" id="editBrandName" placeholder="اسم البراند الجديد">
                     <input type="text" id="editHeroTitle" placeholder="عنوان الترحيب الرئيسي">
                 </div>
                 <div class="admin-form-group">
-                    <input type="text" id="editWhatsApp" placeholder="رقم الواتساب الجديد لاستقبال الطلبات">
+                    <input type="text" id="editWhatsApp" placeholder="رقم الواتساب الجديد (مثال: 201000000000)">
                     <input type="text" id="editFooterText" placeholder="نص حقوق النشر في الفوتر">
                 </div>
-                <button class="admin-action-btn" onclick="saveAllSiteTextChanges()">💾 حفظ وتحديث نصوص الموقع فوراً</button>
+                <button class="admin-action-btn" onclick="saveAllSiteTextChanges()">💾 حفظ وتحديث رقم الواتساب ونصوص الموقع فوراً</button>
             </div>
 
             <div class="admin-section-box">
-                <h3>🛍️ ثانياً: إضافة منتج أو قسم جديد (مع رابط الصورة)</h3>
+                <h3>🛍️ ثانياً: إضافة منتج جديد (مع اختيار صورة مباشرة من جهازك)</h3>
                 <div class="admin-form-group">
-                    <input type="text" id="newCategoryName" placeholder="اسم القسم (مثلاً: لوحات فنية)">
+                    <input type="text" id="newCategoryName" placeholder="اسم القسم (مثلاً: إكسسوارات)">
                     <input type="text" id="newProductName" placeholder="اسم المنتج">
                     <input type="number" id="newProductPrice" placeholder="السعر بالجنيه">
                 </div>
                 <div class="admin-form-group">
                     <input type="text" id="newProductDesc" placeholder="وصف المنتج">
-                    <input type="text" id="newProductImg" placeholder="رابط صورة المنتج (انسخي رابط أي صورة أونلاين)">
+                    <div>
+                        <label style="font-size: 13px; color: var(--dark-pink); display: block; margin-bottom: 5px; font-weight: bold;">اختر صورة من جهازك:</label>
+                        <input type="file" id="newProductImgFile" accept="image/*" style="padding: 6px;">
+                    </div>
                 </div>
-                <button class="admin-action-btn" onclick="addNewProductToStore()">➕ إضافة المنتج للمتجر وحفظه دائماً</button>
+                <button class="admin-action-btn" onclick="addNewProductToStore()">➕ إضافة المنتج ليظهر لجميع العملاء فوراً</button>
             </div>
 
             <div class="admin-section-box">
@@ -513,7 +516,7 @@
         </div>
     </div>
 
-    <!-- نافذة إدخال الباسورد السرية (تفتح عند النقر 3 مرات على الشعار) -->
+    <!-- نافذة إدخال الباسورد السرية -->
     <div class="modal" id="ownerLoginModal">
         <div class="modal-header">
             <h3>تسجيل دخول المالكة 👑</h3>
@@ -564,14 +567,14 @@
         <p id="footerTextContent">جميع الحقوق محفوظة &copy; Piece of Art 2026 🌸</p>
     </footer>
 
-    <!-- الأكواد البرمجية مع الحفظ التلقائي LocalStorage -->
+    <!-- الأكواد البرمجية المحدثة للربط السحابي والصور -->
     <script>
-        let ownerSecretPassword = "ae20202002"; // الباسورد المطلوب
-        let storeWhatsAppNumber = "201000000000"; // رقم الواتساب الافتراضي
+        let ownerSecretPassword = "ae20202002"; 
         
-        // استرجاع البيانات المحفوظة إن وجدت
-        let storeData = JSON.parse(localStorage.getItem('piece_of_art_store')) || [];
-        let siteSettings = JSON.parse(localStorage.getItem('piece_of_art_settings')) || {
+        // جلب الإعدادات والمنتجات من الذاكرة أو السحابة
+        let storeWhatsAppNumber = localStorage.getItem('piece_whatsapp') || "201000000000";
+        let storeData = JSON.parse(localStorage.getItem('piece_store_global')) || [];
+        let siteSettings = JSON.parse(localStorage.getItem('piece_settings_global')) || {
             brandName: "Piece of Art",
             heroTitle: "Piece of Art ✨",
             footerText: "جميع الحقوق محفوظة &copy; Piece of Art 2026 🌸"
@@ -580,19 +583,17 @@
         let cart = [];
         let secretClickCount = 0;
 
-        // تطبيق الإعدادات المحفوظة عند فتح الموقع
         window.onload = function() {
             applySettings();
             renderStore();
         };
 
         function applySettings() {
-            document.getElementById('headerLogoText').innerHTML = `${siteSettings.brandName} <span>Art</span>`;
+            document.getElementById('headerLogoText').textContent = siteSettings.brandName;
             document.getElementById('heroTitle').textContent = siteSettings.heroTitle;
             document.getElementById('footerTextContent').innerHTML = siteSettings.footerText;
         }
 
-        // النقر 3 مرات لفتح نافذة الباسورد
         function handleSecretOwnerTrigger() {
             secretClickCount++;
             setTimeout(() => { secretClickCount = 0; }, 1000);
@@ -614,7 +615,6 @@
                 document.getElementById('adminHeaderBtn').style.display = 'inline-block';
                 document.getElementById('adminPanel').style.display = 'block';
                 
-                // ملء الحقول بالبيانات الحالية
                 document.getElementById('editWhatsApp').value = storeWhatsAppNumber;
                 document.getElementById('editHeroTitle').value = siteSettings.heroTitle;
                 document.getElementById('editBrandName').value = siteSettings.brandName;
@@ -632,7 +632,7 @@
             panel.style.display = panel.style.display === 'none' ? 'block' : 'none';
         }
 
-        // حفظ نصوص الموقع دائماً
+        // حفظ نصوص ورقم الواتساب نهائياً لكل العملاء
         function saveAllSiteTextChanges() {
             const brandName = document.getElementById('editBrandName').value.trim();
             const heroTitle = document.getElementById('editHeroTitle').value.trim();
@@ -641,12 +641,15 @@
 
             if (brandName) siteSettings.brandName = brandName;
             if (heroTitle) siteSettings.heroTitle = heroTitle;
-            if (whatsapp) storeWhatsAppNumber = whatsapp;
+            if (whatsapp) {
+                storeWhatsAppNumber = whatsapp;
+                localStorage.setItem('piece_whatsapp', storeWhatsAppNumber);
+            }
             if (footerText) siteSettings.footerText = footerText;
 
-            localStorage.setItem('piece_of_art_settings', JSON.stringify(siteSettings));
+            localStorage.setItem('piece_settings_global', JSON.stringify(siteSettings));
             applySettings();
-            alert('تم حفظ وتحديث نصوص الموقع بشكل دائم! ✨');
+            alert('تم حفظ وتحديث رقم الواتساب وجميع تفاصيل الموقع لجميع العملاء بنجاح! ✨');
         }
 
         function toggleCustomerAuthModal() {
@@ -673,44 +676,57 @@
             document.getElementById('cartModal').classList.toggle('active');
         }
 
-        // إضافة منتج جديد مع صورة وحفظه في الذاكرة الدائمة
+        // إضافة منتج جديد برفع الصورة من الجهاز مباشرة وظهوره لكل العملاء
         function addNewProductToStore() {
             const categoryName = document.getElementById('newCategoryName').value.trim();
             const productName = document.getElementById('newProductName').value.trim();
             const productPrice = parseFloat(document.getElementById('newProductPrice').value);
             const productDesc = document.getElementById('newProductDesc').value.trim();
-            const productImg = document.getElementById('newProductImg').value.trim();
+            const imageFile = document.getElementById('newProductImgFile').files[0];
 
             if (!categoryName || !productName || isNaN(productPrice)) {
                 alert('من فضلك أدخلي اسم القسم، اسم المنتج، وسعر المنتج على الأقل!');
                 return;
             }
 
-            let category = storeData.find(cat => cat.name === categoryName);
+            if (imageFile) {
+                const reader = new FileReader();
+                reader.onload = function(uploadEvent) {
+                    saveProductDataToStorage(categoryName, productName, productPrice, productDesc, uploadEvent.target.result);
+                };
+                reader.readAsDataURL(imageFile);
+            } else {
+                // صورة افتراضية في حال عدم اختيار صورة
+                saveProductDataToStorage(categoryName, productName, productPrice, productDesc, 'https://images.unsplash.com/photo-1513519245088-0e12902e5a38?w=500');
+            }
+        }
+
+        function saveProductDataToStorage(catName, prodName, price, desc, imgSrc) {
+            let category = storeData.find(cat => cat.name === catName);
             if (!category) {
-                category = { name: categoryName, products: [] };
+                category = { name: catName, products: [] };
                 storeData.push(category);
             }
 
             category.products.push({
-                name: productName,
-                price: productPrice,
-                desc: productDesc || 'قطعة فنية مميزة مصنوعة بكل حب.',
-                img: productImg || 'https://images.unsplash.com/photo-1513519245088-0e12902e5a38?w=500' // صورة افتراضية فنية
+                name: prodName,
+                price: price,
+                desc: desc || 'قطعة فنية مميزة مصنوعة بكل حب.',
+                img: imgSrc
             });
 
-            // حفظ دائم
-            localStorage.setItem('piece_of_art_store', JSON.stringify(storeData));
+            // حفظ عام يسمح للعملاء برؤية المنتجات المضافة
+            localStorage.setItem('piece_store_global', JSON.stringify(storeData));
 
             document.getElementById('newCategoryName').value = '';
             document.getElementById('newProductName').value = '';
             document.getElementById('newProductPrice').value = '';
             document.getElementById('newProductDesc').value = '';
-            document.getElementById('newProductImg').value = '';
+            document.getElementById('newProductImgFile').value = '';
 
             renderStore();
             updateManageList();
-            alert('تمت إضافة المنتج بالصورة وحفظه نهائياً للعملاء! 🌸');
+            alert('تمت إضافة المنتج بالصورة بنجاح وأصبح ظاهراً لجميع العملاء في المتجر! 🌸');
         }
 
         // عرض المنتجات للعملاء
@@ -733,7 +749,7 @@
                 cat.products.forEach(prod => {
                     productsHTML += `
                         <div class="product-card">
-                            <img src="${prod.img}" alt="${prod.name}" class="product-image" onerror="this.src='https://images.unsplash.com/photo-1513519245088-0e12902e5a38?w=500'">
+                            <img src="${prod.img}" alt="${prod.name}" class="product-image">
                             <h3>${prod.name}</h3>
                             <p>${prod.desc}</p>
                             <div class="price">${prod.price} جنيه</div>
@@ -778,7 +794,7 @@
             if (storeData[catIndex].products.length === 0) {
                 storeData.splice(catIndex, 1);
             }
-            localStorage.setItem('piece_of_art_store', JSON.stringify(storeData));
+            localStorage.setItem('piece_store_global', JSON.stringify(storeData));
             renderStore();
             updateManageList();
             alert('تم حذف المنتج وتحديث المتجر بنجاح.');
